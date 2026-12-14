@@ -138,7 +138,10 @@ const values = [
 
 <style>
   .hero {
-    padding-block: clamp(3.5rem, 9vw, 8rem) clamp(5rem, 10vw, 9rem);
+    min-height: calc(100svh - 76px);
+    display: grid;
+    align-items: center;
+    padding-block: clamp(2.5rem, 5vw, 4rem) calc(clamp(2.5rem, 5vw, 4rem) + 2rem);
     overflow: hidden;
   }
   .hero-grid {
@@ -161,6 +164,10 @@ const values = [
   .hero-art {
     position: relative;
     aspect-ratio: 1 / 1;
+    max-height: calc(100svh - 76px - 8rem);
+    justify-self: center;
+    width: 100%;
+    max-width: calc((100svh - 76px - 8rem));
   }
   :global(.hero-pattern) {
     width: 100%;
