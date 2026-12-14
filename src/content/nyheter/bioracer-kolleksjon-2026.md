@@ -12,17 +12,25 @@ Kolleksjonen består av alt fra speedsuits til overtrekksklær, slik at alle fin
 
 ## Kortermet jersey
 
+![Kortermet jersey sett forfra, fra siden og bakfra.](../../assets/clothing/kortermet.png)
+
 Den kortermede jerseyen fra Bioracer er laget for å tune de siste marginene for oss som har droppet litt for mange intervaller det siste året.
 
 ## Langermet jersey
 
+![Langermet jersey sett forfra, fra siden og bakfra.](../../assets/clothing/langermet.png)
+
 Den langermede jerseyen står i stil, og byr på enda flere farger, slik at det er umulig å ikke spotte en vaskeekte flopp på tur.
 
-## Shorts
+## Bibshorts
+
+![Bibshorts sett forfra, fra siden og bakfra.](../../assets/clothing/bib.png)
 
 Dersom det fremdeles skulle være tvil om hvilket lag du kommer fra, står det selvfølgelig Olympiafloppen i kryptert form på lårbåndet.
 
 ## Vest
+
+![Vest sett forfra, fra siden og bakfra.](../../assets/clothing/vest.png)
 
 Vesten er designet for ditt sanne flopp, selv når været ikke spiller på lag. For det er som Kung Fu Panda sier: «En ekte flopp gir aldri opp!»
 

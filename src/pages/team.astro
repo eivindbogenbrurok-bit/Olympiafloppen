@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import group from '../assets/photos/img-4421.jpg';
+import team1 from '../assets/photos/team-1.jpg';
 ---
 
 <Base title="Team" description="Møt rytterne i Olympiafloppen.">
@@ -11,18 +12,51 @@ import group from '../assets/photos/img-4421.jpg';
   </PageHero>
   <section class="section">
     <div class="container">
-      <Image src={group} alt="Fire ryttere i Olympiafloppen-drakter stilt opp med syklene sine." widths={[800, 1170]} sizes="(max-width: 1180px) 100vw, 1180px" class="group" />
-      <p class="lead note">Presentasjon av hver rytter kommer snart.</p>
+      <div class="group">
+        <Image src={group} alt="Fire ryttere i Olympiafloppen-drakter stilt opp med syklene sine." widths={[800, 1170]} sizes="(max-width: 1200px) 100vw, 1200px" />
+      </div>
+      <div class="split">
+        <div>
+          <h2>Snart kan du møte hver enkelt flopp<span class="dot">.</span></h2>
+          <p class="lead">Her kommer en presentasjon av alle rytterne på laget: hvem de er, hva de sykler, og hvor langt unna toppen de egentlig er.</p>
+        </div>
+        <div class="small">
+          <Image src={team1} alt="Rytter i Olympiafloppen-drakt på landeveien." widths={[400, 800]} sizes="(max-width: 900px) 100vw, 35vw" />
+        </div>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  :global(.group) {
-    width: 100%;
+  .group {
     border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 12px 12px 0 var(--blue);
   }
-  .note {
-    margin-top: 2rem;
+  .group :global(img) {
+    width: 100%;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+  .small {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 10px 10px 0 var(--red);
+  }
+  .small :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

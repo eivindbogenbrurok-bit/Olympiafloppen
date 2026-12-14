@@ -17,9 +17,11 @@ const fmt = new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'long', ye
       {
         news.map((n) => (
           <a class="item" href={`/nyheter/${n.id}`}>
-            <Image src={n.data.cover} alt={n.data.coverAlt} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 40vw" />
+            <div class="img">
+              <Image src={n.data.cover} alt={n.data.coverAlt} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 40vw" />
+            </div>
             <div>
-              <p class="eyebrow">{fmt.format(n.data.date)}</p>
+              <p class="date">{fmt.format(n.data.date)}</p>
               <h2>{n.data.title}</h2>
               <p class="lead">{n.data.summary}</p>
               <span class="read">Les mer →</span>
@@ -43,22 +45,40 @@ const fmt = new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'long', ye
     align-items: center;
     text-decoration: none;
   }
-  .item img {
+  .img {
     border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 10px 10px 0 var(--yellow);
+  }
+  .img :global(img) {
     aspect-ratio: 4 / 3;
     width: 100%;
     object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .item:hover .img :global(img) {
+    transform: scale(1.03);
+  }
+  .date {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 0.6rem;
   }
   .read {
     font-family: var(--font-display);
+    font-weight: 700;
     text-transform: uppercase;
-    font-size: 0.85rem;
-    color: var(--lime);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    border-bottom: 3px solid var(--red);
   }
   @media (max-width: 760px) {
     .item {
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
   }
 </style>

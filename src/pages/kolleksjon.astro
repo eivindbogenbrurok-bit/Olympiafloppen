@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { garments } from '../data/kolleksjon';
+
+const colors = ['blue', 'yellow', 'green', 'red'];
+---
+
+<Base title="Kolleksjon" description="Olympiafloppen-kolleksjonen, laget i samarbeid med Bioracer.">
+  <PageHero eyebrow="Bioracer × Olympiafloppen" title="Kolleksjonen">
+    <p>
+      Designet i ekte floppenstil, med lekenhet, farger og kaos. Kolleksjonen består av alt fra speedsuits til
+      overtrekksklær, slik at alle finner det de trenger.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container list">
+      {
+        garments.map((g, i) => (
+          <article id={g.slug} class={`item item--${colors[i % colors.length]}`}>
+            <div class="img">
+              <Image src={g.image} alt={g.alt} widths={[700, 1200, 1800]} sizes="(max-width: 900px) 100vw, 60vw" />
+            </div>
+            <div class="text">
+              <span class="num">0{i + 1}</span>
+              <h2>{g.name}<span class="dot">.</span></h2>
+              <p class="lead">{g.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Vil du ha din egen<span class="dot">?</span></h2>
+      <p>Flere plagg finnes i My Bioracer. Send oss en e-post, så hjelper vi deg.</p>
+      <a class="btn btn--light" href="mailto:kontakt@olympiafloppen.no">Kontakt oss</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5.5rem);
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    scroll-margin-top: 100px;
+  }
+  .item:nth-child(even) .img {
+    order: 2;
+  }
+  .img {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--accent);
+    background: var(--white);
+  }
+  .img :global(img) {
+    width: 100%;
+  }
+  .item--blue { --accent: var(--blue); }
+  .item--yellow { --accent: var(--yellow); }
+  .item--green { --accent: var(--green); }
+  .item--red { --accent: var(--red); }
+  .num {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .item--yellow .num {
+    color: var(--ink);
+  }
+  .cta-band {
+    background: var(--purple);
+    color: var(--cream);
+  }
+  .cta-inner {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+  .cta-inner p {
+    margin: 0 0 2rem;
+    opacity: 0.85;
+    font-size: 1.2rem;
+  }
+  @media (max-width: 900px) {
+    .item {
+      grid-template-columns: 1fr;
+    }
+    .item:nth-child(even) .img {
+      order: 0;
+    }
+  }
+</style>

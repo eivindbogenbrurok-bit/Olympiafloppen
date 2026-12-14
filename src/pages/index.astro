@@ -2,62 +2,123 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import pattern from '../assets/brand/pattern-big.png';
+import banner from '../assets/brand/banner-rider.png';
 import hero from '../assets/photos/img-4936.jpg';
 import team from '../assets/photos/img-4421.jpg';
 import g1 from '../assets/photos/img-4720.jpg';
 import g2 from '../assets/photos/img-4637.jpg';
-import g3 from '../assets/photos/img-4719.jpg';
+import g3 from '../assets/photos/img-4403.jpg';
 import g4 from '../assets/photos/img-4487.jpg';
+import { garments } from '../data/kolleksjon';
 
 const news = (await getCollection('nyheter')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const fmt = new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
-const partners = ['Bioracer', 'Brattørkaia'];
-const marquee = Array.from({ length: 6 }, () => partners).flat();
+
+const values = [
+  { title: 'Lekenhet', text: 'Vi tar sykling seriøst, men aldri oss selv.', color: 'yellow' },
+  { title: 'Farger', text: 'Det skal være umulig å ikke spotte en flopp på tur.', color: 'blue' },
+  { title: 'Kaos', text: 'Planen er å ha en plan. Det går sånn passe.', color: 'red' },
+  { title: 'Aldri gi opp', text: 'En ekte flopp gir aldri opp. Vi kommer i mål til slutt.', color: 'green' },
+];
 ---
 
 <Base>
   <section class="hero">
-    <Image src={hero} alt="" class="hero-img" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="hero-shade"></div>
-    <div class="container hero-content">
-      <h1>Olympiafloppen<span class="dot">.</span></h1>
-      <p class="tagline">
-        For deg som ville nå <strong>toppen</strong>,<br />men endte opp som <strong>floppen<span class="dot">.</span></strong>
-      </p>
-      <div class="cta">
-        <a class="btn" href="/team">Møt laget</a>
-        <a class="btn btn--ghost" href="/nyheter">Nyheter</a>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Sykkellag · Trondheim</p>
+        <h1>
+          For deg som ville nå <span class="c-blue">toppen</span>, men endte opp som <span class="c-red">floppen</span><span class="dot">.</span>
+        </h1>
+        <p class="lead">
+          Olympiafloppen er laget for alle som liker lange turer, sterke farger og godt selskap bedre enn intervaller og
+          wattskjemaer.
+        </p>
+        <div class="cta">
+          <a class="btn" href="/kolleksjon">Se kolleksjonen</a>
+          <a class="btn btn--light" href="/team">Møt laget</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <Image src={pattern} alt="" class="hero-pattern" widths={[700, 1200, 1800]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
+        <figure class="hero-photo">
+          <Image src={hero} alt="To ryttere i Olympiafloppen-drakter sykler langs fjorden." widths={[500, 900]} sizes="(max-width: 900px) 70vw, 30vw" loading="eager" fetchpriority="high" />
+        </figure>
+        <img src="/brand/mark-white.svg" alt="" class="hero-badge" width="120" height="70" />
       </div>
     </div>
   </section>
 
-  <div class="marquee" aria-label="Partnere: Bioracer og Brattørkaia">
-    <div class="track" aria-hidden="true">
-      {marquee.map((p) => <span>{p}</span>)}
-      {marquee.map((p) => <span>{p}</span>)}
+  <Image src={banner} alt="" widths={[1000, 2000, 3000]} sizes="100vw" class="pattern-band" />
+
+  <section class="partners">
+    <div class="container partners-row">
+      <span>Kolleksjon i samarbeid med</span>
+      <strong>Bioracer</strong>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Støttet av</span>
+      <strong>Brattørkaia</strong>
     </div>
-  </div>
-  <div class="stripe"></div>
+  </section>
 
   <section class="section">
     <div class="container about">
+      <div class="about-img">
+        <Image src={team} alt="Fire ryttere i Olympiafloppen-drakter stilt opp med syklene sine." widths={[600, 1100]} sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
       <div>
         <p class="eyebrow">Om oss</p>
         <h2>Det er ikke plass til alle på toppen<span class="dot">.</span></h2>
         <p class="lead">
-          Olympiafloppen er et sykkellag fra Trondheim for alle som liker fart, farger og godt selskap mer enn
-          wattskjemaer. Vi trener sammen, sykler langt, og gir aldri opp.
+          Vi er en gjeng fra Trondheim som fant ut at det er mye morsommere å sykle sammen enn å jage hverandre. Vi
+          trener litt, sykler langt, stopper for kaffe og kommer alltid i mål til slutt.
         </p>
-        <a class="btn" href="/aktiviteter">Se aktiviteter</a>
+        <a class="btn" href="/aktiviteter">Bli med på tur</a>
       </div>
-      <Image src={team} alt="Fire ryttere i Olympiafloppen-drakter stilt opp med syklene sine." widths={[600, 1100]} sizes="(max-width: 900px) 100vw, 50vw" class="rounded" />
+    </div>
+  </section>
+
+  <section class="values" aria-label="Det vi står for">
+    <div class="container values-grid">
+      {
+        values.map((v) => (
+          <div class={`value value--${v.color}`}>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Bioracer × Olympiafloppen</p>
+          <h2>Kolleksjonen<span class="dot">.</span></h2>
+        </div>
+        <a href="/kolleksjon" class="more">Se alle plagg →</a>
+      </div>
+      <div class="garments">
+        {
+          garments.map((g) => (
+            <a class="garment" href={`/kolleksjon#${g.slug}`}>
+              <Image src={g.image} alt={g.alt} widths={[500, 900]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+              <span>{g.name}</span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   <section class="section news-section">
     <div class="container">
       <div class="head">
-        <h2>Siste nytt</h2>
+        <h2>Siste nytt<span class="dot">.</span></h2>
         <a href="/nyheter" class="more">Alle nyheter →</a>
       </div>
       <div class="cards">
@@ -66,7 +127,7 @@ const marquee = Array.from({ length: 6 }, () => partners).flat();
             <a class="card" href={`/nyheter/${n.id}`}>
               <Image src={n.data.cover} alt={n.data.coverAlt} widths={[500, 900]} sizes="(max-width: 700px) 100vw, 33vw" />
               <div class="card-body">
-                <p class="eyebrow">{fmt.format(n.data.date)}</p>
+                <p class="date">{fmt.format(n.data.date)}</p>
                 <h3>{n.data.title}</h3>
                 <p>{n.data.summary}</p>
               </div>
@@ -80,7 +141,7 @@ const marquee = Array.from({ length: 6 }, () => partners).flat();
   <section class="section">
     <div class="container">
       <div class="head">
-        <h2>Fra veien</h2>
+        <h2>Fra veien<span class="dot">.</span></h2>
         <a href="/galleri" class="more">Se galleriet →</a>
       </div>
       <div class="strip">
@@ -92,96 +153,167 @@ const marquee = Array.from({ length: 6 }, () => partners).flat();
 
 <style>
   .hero {
-    position: relative;
-    min-height: 100svh;
-    display: grid;
-    align-items: end;
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
     overflow: hidden;
   }
-  .hero-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-  }
-  .hero-shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(16, 8, 33, 0.35) 45%, rgba(62, 43, 108, 0.95) 100%);
-  }
-  .hero-content {
-    position: relative;
-    padding-block: 8rem 5rem;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
   }
   .hero h1 {
-    font-size: clamp(1.7rem, 7.4vw, 5.6rem);
-    white-space: nowrap;
-    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+    font-size: clamp(1.8rem, 4.2vw, 3.5rem);
   }
-  .tagline {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    font-size: clamp(0.95rem, 2.6vw, 1.7rem);
-    line-height: 1.25;
-    margin: 0 0 2rem;
-  }
-  .tagline strong {
-    color: var(--lime);
+  .hero .lead {
+    margin: 0 0 2.2rem;
   }
   .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 1rem;
+  }
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1 / 1;
+  }
+  :global(.hero-pattern) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 70%;
+    border-radius: var(--radius);
+  }
+  .hero-photo {
+    position: absolute;
+    margin: 0;
+    left: -6%;
+    bottom: -8%;
+    width: 52%;
+    aspect-ratio: 3 / 4;
+    border: 8px solid var(--cream);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transform: rotate(-4deg);
+    box-shadow: 0 18px 40px rgba(35, 31, 32, 0.25);
+  }
+  .hero-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-badge {
+    position: absolute;
+    top: 6%;
+    right: 6%;
+    width: 30%;
+    height: auto;
+    padding: 4%;
+    border-radius: 50%;
+    background: var(--ink);
+    aspect-ratio: 1;
+    object-fit: contain;
+    animation: bob 4s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-8px) rotate(-3deg);
+    }
   }
 
-  .marquee {
-    overflow: hidden;
+  .partners {
     background: var(--ink);
-    padding-block: 1.1rem;
+    color: var(--cream);
   }
-  .track {
+  .partners-row {
     display: flex;
-    gap: 4rem;
-    width: max-content;
-    animation: scroll 40s linear infinite;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem 1rem;
+    padding-block: 1.3rem;
+    font-size: 1rem;
   }
-  .track span {
+  .partners-row strong {
     font-family: var(--font-display);
+    font-weight: 800;
     text-transform: uppercase;
-    font-size: 1.4rem;
-    color: var(--sky);
-    white-space: nowrap;
+    letter-spacing: 0.06em;
+    font-size: 1.15rem;
   }
-  @keyframes scroll {
-    to {
-      transform: translateX(-50%);
-    }
+  .sep {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-inline: 1rem;
   }
 
   .about {
     display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
     grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
   .about .lead {
     margin-bottom: 2rem;
   }
-  :global(.rounded) {
+  .about-img {
+    position: relative;
+  }
+  .about-img::before {
+    content: '';
+    position: absolute;
+    inset: 1.2rem -1.2rem -1.2rem 1.2rem;
+    border-radius: var(--radius);
+    background: var(--green);
+  }
+  .about-img :global(img) {
+    position: relative;
     border-radius: var(--radius);
     width: 100%;
-    object-fit: cover;
   }
 
-  .news-section {
-    background: var(--purple-dark);
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
   }
+  .value {
+    border-radius: var(--radius);
+    padding: 1.8rem 1.5rem 2rem;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--white);
+  }
+  .value h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .value p {
+    margin: 0;
+    line-height: 1.4;
+  }
+  .value--yellow {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .value--blue {
+    background: var(--blue);
+  }
+  .value--red {
+    background: var(--red);
+  }
+  .value--green {
+    background: var(--green);
+  }
+
   .head {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-end;
     gap: 1rem;
     margin-bottom: 2rem;
   }
@@ -190,20 +322,59 @@ const marquee = Array.from({ length: 6 }, () => partners).flat();
   }
   .more {
     font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid var(--yellow);
+    padding-bottom: 0.2rem;
+  }
+
+  .garments {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .garment {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .garment:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--blue);
+  }
+  .garment :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .garment span {
+    display: block;
+    padding: 0.9rem 1.1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
     text-transform: uppercase;
     font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    color: var(--lime);
-    white-space: nowrap;
+    letter-spacing: 0.06em;
+    border-top: 2px solid var(--ink);
+  }
+
+  .news-section {
+    background: var(--white);
   }
   .cards {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   }
   .card {
-    background: var(--purple);
+    background: var(--cream);
     border-radius: var(--radius);
     overflow: hidden;
     text-decoration: none;
@@ -212,13 +383,21 @@ const marquee = Array.from({ length: 6 }, () => partners).flat();
   .card:hover {
     transform: translateY(-4px);
   }
-  .card img {
-    aspect-ratio: 4 / 3;
+  .card :global(img) {
+    aspect-ratio: 16 / 10;
     width: 100%;
     object-fit: cover;
   }
   .card-body {
     padding: 1.3rem 1.4rem 1.6rem;
+  }
+  .date {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 0.5rem;
   }
   .card-body p:last-child {
     color: var(--muted);
@@ -228,21 +407,48 @@ const marquee = Array.from({ length: 6 }, () => partners).flat();
   .strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.8rem;
+    gap: 1rem;
   }
-  .strip img {
+  .strip :global(img) {
     aspect-ratio: 3 / 4;
     width: 100%;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
 
+  @media (max-width: 1000px) {
+    .values-grid,
+    .garments {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
   @media (max-width: 900px) {
+    .hero-grid,
     .about {
       grid-template-columns: 1fr;
     }
+    .hero-art {
+      width: 92%;
+      margin-left: auto;
+      margin-bottom: 2rem;
+    }
+    .about-img {
+      margin-right: 1.2rem;
+    }
     .strip {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .values-grid,
+    .garments {
+      grid-template-columns: 1fr;
+    }
+    .value {
+      min-height: 0;
+    }
+    .sep {
+      display: none;
     }
   }
 </style>

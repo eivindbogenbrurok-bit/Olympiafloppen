@@ -1,25 +1,25 @@
-@import '@fontsource/science-gothic/800.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/orbitron';
+@import '@fontsource-variable/source-sans-3';
 
+/* Grafisk profil: farger fra LogoOF final.svg og mønsteret */
 :root {
+  --red: #be1e2d;
+  --yellow: #ffd400;
+  --blue: #1c75bc;
+  --green: #00a651;
   --purple: #3e2b6c;
-  --purple-dark: #100821;
-  --ink: #0b0614;
-  --blue: #1d617f;
-  --sky: #4fb3e8;
-  --green: #3fbf4f;
-  --lime: #c6e03a;
-  --yellow: #f6c624;
-  --red: #bb0100;
+  --cyan: #56c6d1;
+  --cream: #fff6db;
+  --ink: #231f20;
   --white: #ffffff;
-  --muted: rgba(255, 255, 255, 0.72);
+  --muted: #5b5552;
 
-  --font-display: 'Science Gothic', 'Arial Black', sans-serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Orbitron Variable', 'Orbitron', sans-serif;
+  --font-body: 'Source Sans 3 Variable', 'Myriad Pro', system-ui, sans-serif;
 
-  --max: 1180px;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --radius: 18px;
+  --max: 1200px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --radius: 22px;
 }
 
 *,
@@ -34,10 +34,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--purple);
-  color: var(--white);
+  background: var(--cream);
+  color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -58,28 +58,34 @@ h3,
 .display {
   font-family: var(--font-display);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   margin: 0 0 0.5em;
-}
-
-h1 {
-  font-size: clamp(1.8rem, 6vw, 4.5rem);
   overflow-wrap: break-word;
 }
 
+h1 {
+  font-size: clamp(1.9rem, 5.2vw, 4.2rem);
+}
+
 h2 {
-  font-size: clamp(1.4rem, 4vw, 2.75rem);
+  font-size: clamp(1.45rem, 3.4vw, 2.5rem);
 }
 
 h3 {
-  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
 }
 
 .dot {
   color: var(--red);
 }
+
+.c-red { color: var(--red); }
+.c-blue { color: var(--blue); }
+.c-green { color: var(--green); }
+.c-yellow { color: var(--yellow); }
+.c-purple { color: var(--purple); }
 
 .container {
   width: 100%;
@@ -89,63 +95,80 @@ h3 {
 }
 
 .section {
-  padding-block: clamp(3.5rem, 9vw, 7rem);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
 }
 
 .eyebrow {
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--sky);
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
 }
 
 .lead {
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
   color: var(--muted);
-  max-width: 60ch;
+  max-width: 58ch;
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
   font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-decoration: none;
-  padding: 0.9em 1.6em;
+  padding: 1em 1.6em;
   border-radius: 999px;
-  background: var(--white);
-  color: var(--purple);
-  transition: transform 0.15s ease, background 0.15s ease;
+  background: var(--ink);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--yellow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  background: var(--lime);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--yellow);
 }
 
-.btn--ghost {
-  background: transparent;
-  color: var(--white);
-  border: 2px solid currentColor;
+.btn--light {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--blue);
 }
 
-.btn--ghost:hover {
-  background: var(--white);
-  color: var(--purple);
+.btn--light:hover {
+  box-shadow: 6px 6px 0 var(--blue);
 }
 
 .stripe {
-  height: 10px;
+  height: 8px;
   background: linear-gradient(
     90deg,
     var(--blue) 0 20%,
-    var(--green) 20% 40%,
-    var(--yellow) 40% 60%,
+    var(--yellow) 20% 40%,
+    var(--green) 40% 60%,
     var(--red) 60% 80%,
-    var(--sky) 80% 100%
+    var(--purple) 80% 100%
   );
+}
+
+.pattern-band {
+  display: block;
+  width: 100%;
+  height: clamp(70px, 10vw, 150px);
+  object-fit: cover;
 }
 
 .sr-only {

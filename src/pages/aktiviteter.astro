@@ -7,16 +7,18 @@ import photo from '../assets/photos/img-4570.jpg';
 
 <Base title="Aktiviteter" description="Fellesturer, trening og løp med Olympiafloppen.">
   <PageHero eyebrow="Bli med" title="Aktiviteter">
-    <p>Fellesturer, trening og løp. Program for sesongen kommer.</p>
+    <p>Fellesturer, trening og løp. Programmet for sesongen kommer her.</p>
   </PageHero>
   <section class="section">
     <div class="container split">
       <div>
         <h2>Vil du sykle med oss<span class="dot">?</span></h2>
-        <p class="lead">Send oss en e-post, så hører du fra oss om neste tur.</p>
+        <p class="lead">Send oss en e-post, så hører du fra oss før neste tur. Alle som liker å sykle er velkomne, uansett fart.</p>
         <a class="btn" href="mailto:kontakt@olympiafloppen.no">Kontakt oss</a>
       </div>
-      <Image src={photo} alt="Rytter i Olympiafloppen-drakt i en sving." widths={[500, 900]} sizes="(max-width: 900px) 100vw, 45vw" class="rounded" />
+      <div class="img">
+        <Image src={photo} alt="Rytter i Olympiafloppen-drakt i en sving." widths={[500, 900]} sizes="(max-width: 900px) 100vw, 45vw" />
+      </div>
     </div>
   </section>
 </Base>
@@ -31,8 +33,12 @@ import photo from '../assets/photos/img-4570.jpg';
   .split .lead {
     margin-bottom: 2rem;
   }
-  :global(.rounded) {
+  .img {
     border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 12px 12px 0 var(--green);
+  }
+  .img :global(img) {
     width: 100%;
   }
   @media (max-width: 900px) {
