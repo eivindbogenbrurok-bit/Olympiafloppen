@@ -10,6 +10,7 @@
   --purple: #3e2b6c;
   --cyan: #56c6d1;
   --cream: #fff6db;
+  --paper: #f6f5f2;
   --ink: #231f20;
   --white: #ffffff;
   --muted: #5b5552;
@@ -19,7 +20,7 @@
 
   --max: 1200px;
   --gutter: clamp(1.1rem, 4vw, 2.5rem);
-  --radius: 22px;
+  --radius: 12px;
 }
 
 *,
@@ -34,7 +35,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.125rem;
@@ -57,9 +58,9 @@ h2,
 h3,
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   margin: 0 0 0.5em;
   overflow-wrap: break-word;
@@ -99,17 +100,24 @@ h3 {
 }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  margin: 0 0 1rem;
-  padding: 0.4em 0.9em;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--cream);
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  background: var(--red);
 }
 
 .lead {
@@ -123,33 +131,33 @@ h3 {
   align-items: center;
   gap: 0.5em;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-decoration: none;
-  padding: 1em 1.6em;
+  padding: 1.05em 1.7em;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--cream);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--yellow);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: var(--white);
+  border: 1.5px solid var(--ink);
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--yellow);
+  background: var(--blue);
+  border-color: var(--blue);
 }
 
 .btn--light {
-  background: var(--cream);
+  background: transparent;
   color: var(--ink);
-  box-shadow: 4px 4px 0 var(--blue);
 }
 
 .btn--light:hover {
-  box-shadow: 6px 6px 0 var(--blue);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
 }
 
 .stripe {
