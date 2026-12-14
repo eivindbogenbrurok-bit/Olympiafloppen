@@ -21,7 +21,7 @@ const colors = ['blue', 'yellow', 'green', 'red'];
         garments.map((g, i) => (
           <article id={g.slug} class={`item item--${colors[i % colors.length]}`}>
             <div class="img">
-              <Image src={g.image} alt={g.alt} widths={[800, 1400, 2400]} sizes="(max-width: 1320px) 100vw, 1320px" />
+              <Image src={g.image} alt={g.alt} widths={[800, 1400, 2400]} sizes="(max-width: 900px) 100vw, 66vw" />
             </div>
             <div class="text">
               <span class="num">0{i + 1}</span>
@@ -49,27 +49,20 @@ const colors = ['blue', 'yellow', 'green', 'red'];
     gap: clamp(3rem, 7vw, 5.5rem);
   }
   .list {
-    gap: clamp(5rem, 12vw, 9rem) !important;
+    gap: clamp(4rem, 9vw, 7rem) !important;
   }
   .item {
     display: grid;
-    gap: clamp(1.75rem, 4vw, 3rem);
+    grid-template-columns: 2fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
     scroll-margin-top: 100px;
   }
-  .text {
-    display: grid;
-    grid-template-columns: auto 1fr 1.3fr;
-    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
-    align-items: start;
+  .item:nth-child(even) {
+    grid-template-columns: 1fr 2fr;
   }
-  .text h2 {
-    margin: 0;
-  }
-  .text .num {
-    margin: 0;
-  }
-  .text .lead {
-    margin: 0;
+  .item:nth-child(even) .img {
+    order: 2;
   }
   .img {
     border-radius: var(--radius);
@@ -115,8 +108,12 @@ const colors = ['blue', 'yellow', 'green', 'red'];
     font-size: 1.2rem;
   }
   @media (max-width: 900px) {
-    .text {
+    .item,
+    .item:nth-child(even) {
       grid-template-columns: 1fr;
+    }
+    .item:nth-child(even) .img {
+      order: 0;
     }
   }
 </style>

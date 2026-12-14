@@ -52,7 +52,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         seen.add(el);
         el.classList.add('reveal');
         const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.classList.contains('reveal')) : [];
-        el.style.setProperty('--delay', `${Math.min(sibs.indexOf(el), 5) * 0.08}s`);
+        el.style.setProperty('--delay', `${Math.min(sibs.indexOf(el), 4) * 0.05}s`);
       });
       const io = new IntersectionObserver(
         (entries) => {
@@ -63,7 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             }
           });
         },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        { rootMargin: '0px 0px 12% 0px', threshold: 0 },
       );
       seen.forEach((el) => io.observe(el));
     </script>
