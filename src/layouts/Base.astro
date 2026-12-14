@@ -38,5 +38,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      // Elementer glir inn når de kommer til syne. Søsken får litt forsinkelse etter hverandre.
+      const selectors = [
+        'main h1', 'main h2', 'main .lead', 'main .eyebrow', 'main .cta', 'main .btn',
+        '.hero-art', '.about-img', '.value', '.garment', '.card', '.strip > *',
+        '.item', '.grid > a', '.group', '.small', '.img', 'main .prose > *', '.cover',
+      ];
+      const els = document.querySelectorAll<HTMLElement>(selectors.join(','));
+      const seen = new Set<HTMLElement>();
+      els.forEach((el) => {
+        if ([...seen].some((p) => p.contains(el))) return;
+        seen.add(el);
+        el.classList.add('reveal');
+        const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.classList.contains('reveal')) : [];
+        el.style.setProperty('--delay', `${Math.min(sibs.indexOf(el), 5) * 0.08}s`);
+      });
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+      );
+      seen.forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>

@@ -21,7 +21,7 @@ const colors = ['blue', 'yellow', 'green', 'red'];
         garments.map((g, i) => (
           <article id={g.slug} class={`item item--${colors[i % colors.length]}`}>
             <div class="img">
-              <Image src={g.image} alt={g.alt} widths={[700, 1200, 1800]} sizes="(max-width: 900px) 100vw, 60vw" />
+              <Image src={g.image} alt={g.alt} widths={[800, 1400, 2400]} sizes="(max-width: 1320px) 100vw, 1320px" />
             </div>
             <div class="text">
               <span class="num">0{i + 1}</span>
@@ -38,7 +38,7 @@ const colors = ['blue', 'yellow', 'green', 'red'];
     <div class="container cta-inner">
       <h2>Vil du ha din egen<span class="dot">?</span></h2>
       <p>Flere plagg finnes i My Bioracer. Send oss en e-post, så hjelper vi deg.</p>
-      <a class="btn btn--light" href="mailto:kontakt@olympiafloppen.no">Kontakt oss</a>
+      <a class="btn btn--invert" href="mailto:kontakt@olympiafloppen.no">Kontakt oss</a>
     </div>
   </section>
 </Base>
@@ -48,15 +48,28 @@ const colors = ['blue', 'yellow', 'green', 'red'];
     display: grid;
     gap: clamp(3rem, 7vw, 5.5rem);
   }
+  .list {
+    gap: clamp(5rem, 12vw, 9rem) !important;
+  }
   .item {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: center;
+    gap: clamp(1.75rem, 4vw, 3rem);
     scroll-margin-top: 100px;
   }
-  .item:nth-child(even) .img {
-    order: 2;
+  .text {
+    display: grid;
+    grid-template-columns: auto 1fr 1.3fr;
+    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .text h2 {
+    margin: 0;
+  }
+  .text .num {
+    margin: 0;
+  }
+  .text .lead {
+    margin: 0;
   }
   .img {
     border-radius: var(--radius);
@@ -102,11 +115,8 @@ const colors = ['blue', 'yellow', 'green', 'red'];
     font-size: 1.2rem;
   }
   @media (max-width: 900px) {
-    .item {
+    .text {
       grid-template-columns: 1fr;
-    }
-    .item:nth-child(even) .img {
-      order: 0;
     }
   }
 </style>

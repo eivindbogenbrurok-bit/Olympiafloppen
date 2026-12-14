@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import pattern from '../assets/brand/pattern-big.png';
-import banner from '../assets/brand/banner-rider.png';
 import hero from '../assets/photos/img-4936.jpg';
 import team from '../assets/photos/img-4421.jpg';
 import g1 from '../assets/photos/img-4720.jpg';
@@ -50,8 +49,6 @@ const values = [
       </div>
     </div>
   </section>
-
-  <Image src={banner} alt="" widths={[1000, 2000, 3000]} sizes="100vw" class="pattern-band" />
 
   <section class="partners">
     <div class="container partners-row">
@@ -106,7 +103,7 @@ const values = [
         {
           garments.map((g) => (
             <a class="garment" href={`/kolleksjon#${g.slug}`}>
-              <Image src={g.image} alt={g.alt} widths={[500, 900]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+              <Image src={g.image} alt={g.alt} widths={[700, 1100, 1600]} sizes="(max-width: 700px) 100vw, 50vw" />
               <span>{g.name}</span>
             </a>
           ))
@@ -153,13 +150,13 @@ const values = [
 
 <style>
   .hero {
-    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
+    padding-block: clamp(3.5rem, 9vw, 8rem) clamp(5rem, 10vw, 9rem);
     overflow: hidden;
   }
   .hero-grid {
     display: grid;
     grid-template-columns: 1.05fr 1fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(2.5rem, 7vw, 7rem);
     align-items: center;
   }
   .hero h1 {
@@ -273,12 +270,12 @@ const values = [
   .values-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
   }
   .values {
     background: var(--ink);
     color: var(--white);
-    padding-block: clamp(3rem, 6vw, 4.5rem);
+    padding-block: clamp(4rem, 9vw, 7rem);
   }
   .value {
     padding: 1.4rem 0 0;
@@ -308,7 +305,7 @@ const values = [
     justify-content: space-between;
     align-items: flex-end;
     gap: 1rem;
-    margin-bottom: 2rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
   }
   .head h2 {
     margin: 0;
@@ -327,8 +324,8 @@ const values = [
 
   .garments {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
   }
   .garment {
     background: var(--white);
@@ -343,16 +340,19 @@ const values = [
   }
   .garment :global(img) {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: auto;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .garment:hover :global(img) {
+    transform: scale(1.03);
   }
   .garment span {
     display: block;
-    padding: 0.9rem 1.1rem;
+    padding: 1.2rem 1.5rem;
     font-family: var(--font-display);
     font-weight: 600;
     text-transform: uppercase;
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     letter-spacing: 0.08em;
   }
 
@@ -398,7 +398,7 @@ const values = [
   .strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    gap: clamp(1rem, 2vw, 1.5rem);
   }
   .strip :global(img) {
     aspect-ratio: 3 / 4;
@@ -408,9 +408,13 @@ const values = [
   }
 
   @media (max-width: 1000px) {
-    .values-grid,
-    .garments {
+    .values-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 700px) {
+    .garments {
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 900px) {

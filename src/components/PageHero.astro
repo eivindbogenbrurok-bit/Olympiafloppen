@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import banner from '../assets/brand/banner-rider.png';
 
 interface Props {
   eyebrow?: string;
@@ -16,11 +14,10 @@ const { eyebrow, title } = Astro.props;
     <slot />
   </div>
 </section>
-<Image src={banner} alt="" widths={[1000, 2000, 3000]} sizes="100vw" class="pattern-band" />
 
 <style>
   .page-hero {
-    padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.5rem);
+    padding-block: clamp(4rem, 11vw, 8rem) clamp(1rem, 3vw, 2rem);
   }
   .page-hero :global(p:not(.eyebrow)) {
     color: var(--muted);

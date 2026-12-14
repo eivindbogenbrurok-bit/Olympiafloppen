@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import banner from '../../assets/brand/banner-rider.png';
 
 export async function getStaticPaths() {
   const news = await getCollection('nyheter');
@@ -28,7 +27,6 @@ const fmt = new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'long', ye
       <p class="back"><a href="/nyheter">← Tilbake til nyheter</a></p>
     </div>
   </article>
-  <Image src={banner} alt="" widths={[1000, 2000, 3000]} sizes="100vw" class="pattern-band" />
 </Base>
 
 <style>
