@@ -19,7 +19,7 @@
   --font-body: 'Source Sans 3 Variable', 'Myriad Pro', system-ui, sans-serif;
 
   --max: 1520px;
-  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --gutter: clamp(1.6rem, 4.8vw, 4rem);
   --radius: 12px;
 }
 
