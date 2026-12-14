@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/gallery", "destination": "/galleri", "permanent": true }]
+}

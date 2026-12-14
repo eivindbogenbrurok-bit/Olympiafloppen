@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+const photos = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true }),
+).map((m) => m.default);
+---
+
+<Base title="Galleri" description="Bilder fra turer og trening med Olympiafloppen.">
+  <PageHero eyebrow="Fra veien" title="Galleri">
+    <p>Farger, fart og en god porsjon flopp.</p>
+  </PageHero>
+  <section class="section">
+    <div class="container masonry">
+      {
+        photos.map((p) => (
+          <a href={p.src} target="_blank" rel="noopener">
+            <Image src={p} alt="Olympiafloppen-ryttere på tur." widths={[400, 800]} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .masonry a {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .masonry img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+  }
+  .masonry a:hover img {
+    transform: scale(1.02);
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="stripe"></div>
+  <div class="container grid">
+    <div>
+      <p class="display name">Olympiafloppen<span class="dot">.</span></p>
+      <p class="tag">For deg som ville nå toppen, men endte opp som floppen.</p>
+    </div>
+    <address>
+      Magnus den godes gate 4<br />
+      7030 Trondheim<br />
+      <a href="mailto:kontakt@olympiafloppen.no">kontakt@olympiafloppen.no</a>
+    </address>
+    <div class="partners">
+      <p class="eyebrow">Partnere</p>
+      <p>Bioracer · Brattørkaia</p>
+    </div>
+  </div>
+  <p class="container copy">© {year} Olympiafloppen</p>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    padding-block: 3.5rem 2rem;
+  }
+  .name {
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .tag {
+    margin: 0;
+  }
+  address {
+    font-style: normal;
+  }
+  address a {
+    color: var(--white);
+  }
+  .partners p {
+    margin: 0;
+  }
+  .copy {
+    font-size: 0.8rem;
+    padding-bottom: 2rem;
+    opacity: 0.6;
+  }
+</style>

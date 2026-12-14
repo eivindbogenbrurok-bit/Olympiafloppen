@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import group from '../assets/photos/img-4421.jpg';
+---
+
+<Base title="Team" description="Møt rytterne i Olympiafloppen.">
+  <PageHero eyebrow="Rytterne" title="Team">
+    <p>Laget som har innsett at det ikke er plass til alle på toppen.</p>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <Image src={group} alt="Fire ryttere i Olympiafloppen-drakter stilt opp med syklene sine." widths={[800, 1170]} sizes="(max-width: 1180px) 100vw, 1180px" class="group" />
+      <p class="lead note">Presentasjon av hver rytter kommer snart.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  :global(.group) {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+  .note {
+    margin-top: 2rem;
+  }
+</style>

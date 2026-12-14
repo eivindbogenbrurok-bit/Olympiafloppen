@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+
+const news = (await getCollection('nyheter')).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title="Nyheter" description="Siste nytt fra Olympiafloppen.">
+  <PageHero eyebrow="Olympiafloppen" title="Nyheter">
+    <p>Nye kolleksjoner, turer og annet floppen-stoff.</p>
+  </PageHero>
+  <section class="section">
+    <div class="container list">
+      {
+        news.map((n) => (
+          <a class="item" href={`/nyheter/${n.id}`}>
+            <Image src={n.data.cover} alt={n.data.coverAlt} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 40vw" />
+            <div>
+              <p class="eyebrow">{fmt.format(n.data.date)}</p>
+              <h2>{n.data.title}</h2>
+              <p class="lead">{n.data.summary}</p>
+              <span class="read">Les mer →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 3rem;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 2.5rem;
+    align-items: center;
+    text-decoration: none;
+  }
+  .item img {
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+  }
+  .read {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--lime);
+  }
+  @media (max-width: 760px) {
+    .item {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

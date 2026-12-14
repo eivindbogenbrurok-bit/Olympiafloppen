@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import photo from '../assets/photos/img-4570.jpg';
+---
+
+<Base title="Aktiviteter" description="Fellesturer, trening og løp med Olympiafloppen.">
+  <PageHero eyebrow="Bli med" title="Aktiviteter">
+    <p>Fellesturer, trening og løp. Program for sesongen kommer.</p>
+  </PageHero>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Vil du sykle med oss<span class="dot">?</span></h2>
+        <p class="lead">Send oss en e-post, så hører du fra oss om neste tur.</p>
+        <a class="btn" href="mailto:kontakt@olympiafloppen.no">Kontakt oss</a>
+      </div>
+      <Image src={photo} alt="Rytter i Olympiafloppen-drakt i en sving." widths={[500, 900]} sizes="(max-width: 900px) 100vw, 45vw" class="rounded" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .split .lead {
+    margin-bottom: 2rem;
+  }
+  :global(.rounded) {
+    border-radius: var(--radius);
+    width: 100%;
+  }
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
