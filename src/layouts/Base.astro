@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Olympiafloppen er sykkellaget for deg som ville nå toppen, men endte opp som floppen. Trondheim.',
+} = Astro.props;
+const fullTitle = title ? `${title} | Olympiafloppen` : 'Olympiafloppen';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
+    <meta name="theme-color" content="#fff6db" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="nb_NO" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Elementer glir inn når de kommer til syne. Søsken får litt forsinkelse etter hverandre.
+      const selectors = [
+        'main h1', 'main h2', 'main .lead', 'main .eyebrow', 'main .cta', 'main .btn',
+        '.hero-art', '.about-img', '.value', '.garment', '.card', '.strip > *',
+        '.item', '.grid > a', '.group', '.small', '.img', 'main .prose > *', '.cover',
+      ];
+      const els = document.querySelectorAll<HTMLElement>(selectors.join(','));
+      const seen = new Set<HTMLElement>();
+      els.forEach((el) => {
+        if ([...seen].some((p) => p.contains(el))) return;
+        seen.add(el);
+        el.classList.add('reveal');
+        const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.classList.contains('reveal')) : [];
+        el.style.setProperty('--delay', `${Math.min(sibs.indexOf(el), 4) * 0.05}s`);
+      });
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px 12% 0px', threshold: 0 },
+      );
+      seen.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

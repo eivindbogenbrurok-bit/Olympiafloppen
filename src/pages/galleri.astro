@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+const photos = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true }),
+).map((m) => m.default);
+---
+
+<Base title="Galleri" description="Bilder fra turer og trening med Olympiafloppen.">
+  <PageHero title="Galleri">
+    <p>Farger, fart og en god porsjon flopp.</p>
+  </PageHero>
+  <section class="section">
+    <div class="container grid">
+      {
+        photos.map((p, i) => (
+          <a href={p.src} target="_blank" rel="noopener" class={i % 7 === 0 ? 'wide' : ''}>
+            <Image src={p} alt="Olympiafloppen-ryttere på tur." widths={[400, 800, 1200]} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
+    gap: 1rem;
+  }
+  .grid a {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .grid a.wide {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .grid :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .grid a:hover :global(img) {
+    transform: scale(1.04);
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

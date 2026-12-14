@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+
+const news = (await getCollection('nyheter')).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base title="Nyheter" description="Siste nytt fra Olympiafloppen.">
+  <PageHero title="Nyheter">
+    <p>Nye kolleksjoner, turer og annet floppen-stoff.</p>
+  </PageHero>
+  <section class="section">
+    <div class="container list">
+      {
+        news.map((n) => (
+          <a class="item" href={`/nyheter/${n.id}`}>
+            <div class="img">
+              <Image src={n.data.cover} alt={n.data.coverAlt} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 40vw" />
+            </div>
+            <div>
+              <p class="date">{fmt.format(n.data.date)}</p>
+              <h2>{n.data.title}</h2>
+              <p class="lead">{n.data.summary}</p>
+              <span class="read">Les mer →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 3rem;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 2.5rem;
+    align-items: center;
+    text-decoration: none;
+  }
+  .img {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(35, 31, 32, 0.12);
+  }
+  .img :global(img) {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .item:hover .img :global(img) {
+    transform: scale(1.03);
+  }
+  .date {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 0.6rem;
+  }
+  .read {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    border-bottom: 2px solid var(--red);
+  }
+  @media (max-width: 760px) {
+    .item {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

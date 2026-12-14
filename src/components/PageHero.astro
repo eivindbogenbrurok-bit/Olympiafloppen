@@ -1,0 +1,28 @@
+---
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+}
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}<span class="dot">.</span></h1>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(4rem, 11vw, 8rem) clamp(1rem, 3vw, 2rem);
+  }
+  .page-hero :global(p:not(.eyebrow)) {
+    color: var(--muted);
+    max-width: 58ch;
+    font-size: 1.25rem;
+    margin: 0;
+  }
+</style>

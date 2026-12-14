@@ -1,0 +1,236 @@
+@import '@fontsource-variable/orbitron';
+@import '@fontsource-variable/source-sans-3';
+
+/* Grafisk profil: farger fra LogoOF final.svg og mønsteret */
+:root {
+  --red: #be1e2d;
+  --yellow: #ffd400;
+  --blue: #1c75bc;
+  --green: #00a651;
+  --purple: #3e2b6c;
+  --cyan: #56c6d1;
+  --cream: #fff6db;
+  --paper: #f6f5f2;
+  --ink: #231f20;
+  --white: #ffffff;
+  --muted: #5b5552;
+
+  --font-display: 'Orbitron Variable', 'Orbitron', sans-serif;
+  --font-body: 'Source Sans 3 Variable', 'Myriad Pro', system-ui, sans-serif;
+
+  --max: 1520px;
+  --gutter: clamp(1.6rem, 4.8vw, 4rem);
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 0.5em;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 5.2vw, 4.2rem);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 3.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+}
+
+.dot {
+  color: var(--red);
+}
+
+.c-red { color: var(--red); }
+.c-blue { color: var(--blue); }
+.c-green { color: var(--green); }
+.c-yellow { color: var(--yellow); }
+.c-purple { color: var(--purple); }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(5rem, 12vw, 10rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.lead {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 1.05em 1.7em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  border: 1.5px solid var(--ink);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.btn--light {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn--light:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.stripe {
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--blue) 0 20%,
+    var(--yellow) 20% 40%,
+    var(--green) 40% 60%,
+    var(--red) 60% 80%,
+    var(--purple) 80% 100%
+  );
+}
+
+.pattern-band {
+  display: block;
+  width: 100%;
+  height: clamp(70px, 10vw, 150px);
+  object-fit: cover;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Scroll-animasjon: elementer glir inn med akselerasjon */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.btn--invert {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+
+.btn--invert:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
